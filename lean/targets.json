@@ -24,6 +24,30 @@
           "value": "该猜想询问，在任意酉不变范数下，两族矩阵逐项取幂后所得加权几何均值的幂之和，是否恒由两族矩阵各自求和后构成的乘积的幂控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight endpoints, minimum matrix and family sizes, and equality in the product bound are included. All three exponents are strictly positive.",
+        "correspondence": {
+          "conclusion": "The norm of the sum of the powered pairwise weighted means is at most the norm of the full powered product of the family sums, with the first sum appearing on both sides of the second sum.",
+          "correspondence": "The source and frozen Lean target agree on the finite indexing, matrix domain, five norm properties, exponent placement, matrix factor order, and inequality direction.",
+          "definitions": "Printed page 193 supplies positive definiteness, the ambient complex matrix space, the norm notation, and the weighted geometric mean. Real powers use the spectral calculus.",
+          "hypotheses": "Both families are nonempty and consist of positive definite matrices of one positive common size. The weight lies in the closed unit interval and the positive exponents satisfy the stated product bound.",
+          "reviewer": "site-review-cZ5_MFF_Apj_uPh0LbALFVvyiACxMyCWhPuODz7tueM",
+          "scope": "The paper separately proposes the complete Conjecture 3, including the free input exponent. The later Trureturing counterexample to Conjecture 2 transfers by setting that exponent to two.",
+          "source_statement": "Section 1, printed page 195, states Conjecture 3 after the authors explicitly introduce it as a generalization of Conjecture 2."
+        },
+        "dependencies": "The frozen target imports Mathlib. Continuous functional calculus supplies spectral powers, and matrix positive definiteness and the unitary group supply the structural conditions.",
+        "domains": "The proposition ranges over positive natural sizes, complex square matrices, real exponents and weights, and real-valued norms on the full complex matrix space.",
+        "evidence": {
+          "audit_sha256": "75dfa793772947677104c2f30e60efcd5a55070cdaba1c4650457c961b2ebf0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93865172de4d15ba7cfffbdee1f03543e04a79d349c4a4b58dcd5baaf0fdcbcf"
+        },
+        "nonvacuity": "The identity matrix gives a positive definite input for every index and every positive matrix size. The Euclidean operator norm and positive exponents at the product bound yield valid instances.",
+        "preparer": "site-publication-64a1095580b21552e7bfe8d6957888a8383979c0",
+        "reviewer": "site-review-cZ5_MFF_Apj_uPh0LbALFVvyiACxMyCWhPuODz7tueM",
+        "source_sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828",
+        "target_digest": "b1d825c9d3e9a6afe3fee2aff091bc314f025188d0a471798ad7c22f9dd2d073"
+      },
       "source": {
         "authors": [
           "Shaima’a Freewan",
@@ -35,7 +59,7 @@
         "revision": "64a1095580b21552e7bfe8d6957888a8383979c0",
         "sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1d825c9d3e9a6afe3fee2aff091bc314f025188d0a471798ad7c22f9dd2d073"
     }
   }
