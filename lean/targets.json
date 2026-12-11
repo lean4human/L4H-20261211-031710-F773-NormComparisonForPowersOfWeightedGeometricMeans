@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031710-F773-NormComparisonForPowersOfWeightedGeometricMeans",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,m$ be positive integers. Let $P_n$ be the set of positive definite matrices in $M_n(\\mathbb C)$. For every two families $A_i,B_i\\in P_n$ indexed by $1\\le i\\le m$, every real $t\\in[0,1]$, every real $p>0$, $r>0$ and $s>0$ with $sr\\ge1$, and every unitarily invariant norm $N$ on $M_n(\\mathbb C)$, does the following inequality hold?\n\n$$\nN\\!\\left(\\sum_{i=1}^m (A_i^s\\mathbin{\\#_t}B_i^s)^r\\right)\n\\le\nN\\!\\left(\n  \\left[\n    S_A^{(1-t)srp/2} S_B^{tsrp} S_A^{(1-t)srp/2}\n  \\right]^{1/p}\n\\right),\n\\qquad S_A=\\sum_{i=1}^m A_i,\\quad S_B=\\sum_{i=1}^m B_i.\n$$",
+          "title": "Freewan–Hayajneh Conjecture 3 on powers of weighted geometric means",
+          "value": "The conjecture asks whether powers of pairwise weighted geometric means, summed over the inputs, satisfy a single comparison with a product formed from the two sums for every unitarily invariant norm."
+        },
+        "zh": {
+          "statement": "设 $n,m$ 为正整数，$P_n$ 为 $M_n(\\mathbb C)$ 中的正定矩阵集合。给定任意两族 $A_i,B_i\\in P_n$（$1\\le i\\le m$）、任意实数 $t\\in[0,1]$、任意满足 $sr\\ge1$ 的实数 $p>0$、$r>0$、$s>0$，以及 $M_n(\\mathbb C)$ 上任意酉不变范数 $N$，问下列不等式是否恒成立？\n\n$$\nN\\!\\left(\\sum_{i=1}^m (A_i^s\\mathbin{\\#_t}B_i^s)^r\\right)\n\\le\nN\\!\\left(\n  \\left[\n    S_A^{(1-t)srp/2} S_B^{tsrp} S_A^{(1-t)srp/2}\n  \\right]^{1/p}\n\\right),\n\\qquad S_A=\\sum_{i=1}^m A_i,\\quad S_B=\\sum_{i=1}^m B_i.\n$$",
+          "title": "Freewan–Hayajneh 猜想 3 关于加权几何均值的幂",
+          "value": "该猜想询问，在任意酉不变范数下，两族矩阵逐项取幂后所得加权几何均值的幂之和，是否恒由两族矩阵各自求和后构成的乘积的幂控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shaima’a Freewan",
+          "Mostafa Hayajneh"
+        ],
+        "locator": "Section 1, Conjecture 3 on printed page 195. The weighted geometric mean and positive definite matrices are defined on printed page 193.",
+        "path": "README.md",
+        "prior_credit": "Shaima’a Freewan and Mostafa Hayajneh proposed Conjecture 3 in this paper as a generalization of Conjecture 2. A fixed TrureTuring counterexample to Conjecture 2 also refutes Conjecture 3 when the power applied to each input matrix is two.",
+        "revision": "64a1095580b21552e7bfe8d6957888a8383979c0",
+        "sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828"
+      },
+      "state": "preparing",
+      "target_digest": "b1d825c9d3e9a6afe3fee2aff091bc314f025188d0a471798ad7c22f9dd2d073"
+    }
+  }
 }
