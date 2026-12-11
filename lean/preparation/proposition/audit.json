@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one is included for matrices and families. A one-element family contributes exactly one term to each sum.",
+      "clause": "matrix-families",
+      "conclusion": "Both sums on the right and the sum of pairwise terms on the left range over the same entire family index type.",
+      "definitions": "The matrix space uses complex entries and two copies of the same finite index type. The family index type enumerates the same number of entries as the one-based source indexing.",
+      "dependencies": "The formalization uses natural numbers, finite index types, complex square matrices, and finite sums from Mathlib.",
+      "hypotheses": "The two lower bounds require both a positive matrix size and a nonempty family. The positivity hypotheses following the two family binders apply entrywise in each family.",
+      "nonvacuity": "Every positive matrix size and family size admits both families by taking every matrix to be the identity.",
+      "quantifiers": "The conjecture ranges over every positive matrix size and family size and over both finite families for each pair of sizes.",
+      "scope_and_credit": "These are the dimensions and the two equally indexed families in Freewan and Hayajneh’s Conjecture 3 on printed page 195.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In matrix size one the positivity condition is strict positivity of the real scalar entry. Each identity matrix satisfies the condition.",
+      "clause": "positive-definiteness",
+      "conclusion": "The hypothesis restricts the same inputs to both sides and supports the negative half powers in the weighted geometric mean.",
+      "definitions": "Mathlib matrix positive definiteness requires Hermiticity and strict positivity of the quadratic form on nonzero vectors, as on printed page 193.",
+      "dependencies": "The formulation uses Mathlib matrix positive definiteness and its complex matrix order and quadratic-form conventions.",
+      "hypotheses": "Every input matrix is positive definite. Finite nonempty sums and positive definite spectral powers supply the matrix domains needed downstream.",
+      "nonvacuity": "Identity matrices satisfy Hermiticity and give the strictly positive squared Euclidean length for every nonzero vector.",
+      "quantifiers": "The Lean hypotheses apply to every index of both families, and positive definiteness tests every nonzero complex vector.",
+      "scope_and_credit": "The definition of the set of positive definite matrices on printed page 193 supplies the hypothesis in the conjecture on printed page 195.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero or one a sum can receive exponent zero. The scalar zero power acts as one on its positive spectrum.",
+      "clause": "spectral-powers",
+      "conclusion": "The operation realizes the input powers, powers of the means, powers of each family sum, and the power of the full product.",
+      "definitions": "The real continuous functional calculus applies the real scalar power on each eigenvalue of a positive definite matrix.",
+      "dependencies": "The target uses Mathlib continuous functional calculus for self-adjoint complex matrices with real scalar powers.",
+      "hypotheses": "Positive definiteness places the relevant spectra in the positive reals. The sums of each nonempty family are also positive definite.",
+      "nonvacuity": "Every real power of an identity matrix is again the identity, so the definition applies in every admitted dimension.",
+      "quantifiers": "The local matrix power operation accepts any real exponent and is used at every power occurring in the source expression.",
+      "scope_and_credit": "Spectral powers implement the real matrix powers in the authors’ definition on printed page 193 and in Conjecture 3 on printed page 195.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the mean yields its first argument. At weight one the inverse half powers cancel on either side and yield its second argument.",
+      "clause": "weighted-geometric-mean",
+      "conclusion": "The weighted mean of the two powered inputs is itself raised to the separate exponent before the family sum.",
+      "definitions": "The first matrix contributes both exterior positive half powers and both interior inverse half powers, with the second matrix in the middle.",
+      "dependencies": "The Lean definition uses the local continuous-functional-calculus power and keeps the displayed matrix multiplication order.",
+      "hypotheses": "The two arguments are positive definite. The inner product is a congruence by an invertible Hermitian matrix, so its real power has positive definite input.",
+      "nonvacuity": "Taking both arguments to be the identity gives the identity for every allowed weight, including both endpoints.",
+      "quantifiers": "Every input pair uses the same real weight from the closed unit interval, with the first and second matrices in their stated order.",
+      "scope_and_credit": "The half-power formula is the definition of the weighted geometric mean in Section 1 on printed page 193.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both weight endpoints and equality in the product bound are admitted. The three exponents each satisfy a strict positive lower bound.",
+      "clause": "parameters",
+      "conclusion": "The parameter constraints guard the full comparison, including choices for which the product of the two power parameters equals one.",
+      "definitions": "The respective exponents govern the initial matrix powers, the power of each mean, and the product powers and final reciprocal power.",
+      "dependencies": "The binders use Mathlib’s real order, multiplication, and the closed interval expressed by its two inequalities.",
+      "hypotheses": "The weight belongs to the closed unit interval. All three exponents are strictly positive and the input and mean exponents have product at least one.",
+      "nonvacuity": "Taking input exponent two, mean exponent one half and product exponent two satisfies the hypotheses, including equality in the product bound.",
+      "quantifiers": "The weight and all three scalar exponents are universally quantified over real numbers under the source conditions.",
+      "scope_and_credit": "The additional free input exponent and the product lower bound are explicitly introduced in Conjecture 3 on printed page 195.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm vanishes at the zero matrix and the identity matrix is an allowed multiplier on either side.",
+      "clause": "unitarily-invariant-norm",
+      "conclusion": "The same universally quantified unitarily invariant norm is applied to the two matrices being compared.",
+      "definitions": "The real-valued function satisfies nonnegativity, separation at zero, the triangle inequality, complex absolute homogeneity, and two-sided unitary invariance.",
+      "dependencies": "The target uses complex scalar multiplication, the complex scalar norm, and Mathlib’s complex matrix unitary group.",
+      "hypotheses": "Both multipliers must be unitary. Norm axioms and invariance apply to all matrices, including those outside the positive definite cone.",
+      "nonvacuity": "The Euclidean operator norm satisfies the five fields in every positive dimension. It is the norm used by the fixed counterexample.",
+      "quantifiers": "The norm varies over the entire space of complex matrices. The invariance law quantifies over all matrices and over two independently chosen unitaries.",
+      "scope_and_credit": "The paper defines its triple-bar notation for any unitarily invariant norm on printed page 193 and retains that quantifier in Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint a factor power is zero where specified by the formula. Equality in the parameter product constraint is covered by the comparison.",
+      "clause": "norm-comparison",
+      "conclusion": "The norm on the left sums the individually powered weighted means and is at most the right norm. The exterior powers are half the product of one minus the weight and the three exponents. The middle power is the weight times those exponents. The reciprocal power covers the entire product.",
+      "definitions": "The right side uses the sum of the first family as its two exterior factors and the sum of the second family as the middle factor.",
+      "dependencies": "Each side uses the same norm and finite sums. The displayed three-factor product and its full real power are explicit in the Lean expression.",
+      "hypotheses": "The positive exponent used for the reciprocal assures that the outer power is meaningful. Both sums of positive definite matrices are positive definite.",
+      "nonvacuity": "With both families consisting of identity matrices and family size one, the two sides coincide and give an admissible instance.",
+      "quantifiers": "The conclusion follows only after all matrix, weight, exponent, and norm binders with all the preceding source assumptions.",
+      "scope_and_credit": "The conclusion is the complete Conjecture 3 inequality on printed page 195. Setting the input exponent to two recovers the separately stated Conjecture 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93865172de4d15ba7cfffbdee1f03543e04a79d349c4a4b58dcd5baaf0fdcbcf",
+  "repository": "lean4human/L4H-20261211-031710-F773-NormComparisonForPowersOfWeightedGeometricMeans",
+  "reviewer_operation": "site-review-cZ5_MFF_Apj_uPh0LbALFVvyiACxMyCWhPuODz7tueM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 195 explicitly proposes Conjecture 3 and gives the full inequality, all the parameter conditions and the norm quantifier. Printed page 193 defines the underlying complex matrices, positive definiteness and weighted mean. The exact frozen manuscript extracts and Lean fragments account for each of these obligations, including the endpoints and the product equality case. The source proves a restricted case of Conjecture 2 and separately proposes Conjecture 3. The fixed Trureturing counterexample transfers from Conjecture 2 by taking the input exponent to be two.",
+  "source_digest": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828",
+  "target_id": "proposition"
+}

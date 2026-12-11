@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m$ be positive integers. Let $P_n$ be the set of positive definite matrices in $M_n(\\mathbb C)$. For every two families $A_i,B_i\\in P_n$ indexed by $1\\le i\\le m$",
+      "id": "matrix-families",
+      "lean_fragment": "  ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →\n    let Mat := Matrix (Fin n) (Fin n) ℂ\n    let spectralPower (X : Mat) (q : ℝ) : Mat :=\n      cfc (fun x : ℝ => x ^ q) X\n    let weightedMean (X Y : Mat) (t : ℝ) : Mat :=\n      spectralPower X (1 / 2) *\n        spectralPower (spectralPower X (-1 / 2) * Y * spectralPower X (-1 / 2)) t *\n        spectralPower X (1 / 2)\n    ∀ (A B : Fin m → Mat),\n      (∀ i, (A i).PosDef) → (∀ i, (B i).PosDef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $X\\in M_n(\\mathbb C)$ is positive definite if it is Hermitian and $v^*Xv>0$ for every nonzero $v\\in\\mathbb C^n$.",
+      "id": "positive-definiteness",
+      "lean_fragment": "      (∀ i, (A i).PosDef) → (∀ i, (B i).PosDef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Real powers of positive definite matrices act by the corresponding scalar powers on the eigenvalues.",
+      "id": "spectral-powers",
+      "lean_fragment": "    let spectralPower (X : Mat) (q : ℝ) : Mat :=\n      cfc (fun x : ℝ => x ^ q) X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X,Y\\in P_n$ and $t\\in[0,1]$, the weighted geometric mean is given by\n\n$$\nX\\mathbin{\\#_t}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^t X^{1/2}.\n$$",
+      "id": "weighted-geometric-mean",
+      "lean_fragment": "    let weightedMean (X Y : Mat) (t : ℝ) : Mat :=\n      spectralPower X (1 / 2) *\n        spectralPower (spectralPower X (-1 / 2) * Y * spectralPower X (-1 / 2)) t *\n        spectralPower X (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real $t\\in[0,1]$, every real $p>0$, $r>0$ and $s>0$ with $sr\\ge1$",
+      "id": "parameters",
+      "lean_fragment": "      ∀ (t : ℝ), 0 ≤ t → t ≤ 1 →\n      ∀ (s : ℝ), 0 < s → ∀ (r : ℝ), 0 < r → ∀ (p : ℝ), 0 < p → 1 ≤ s * r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm $N$ satisfies the usual complex norm axioms and $N(UXV)=N(X)$ for all unitary $U,V\\in M_n(\\mathbb C)$ and every $X\\in M_n(\\mathbb C)$.",
+      "id": "unitarily-invariant-norm",
+      "lean_fragment": "      ∀ (N : Mat → ℝ),\n        (∀ X, 0 ≤ N X) →\n        (∀ X, N X = 0 ↔ X = 0) →\n        (∀ X Y, N (X + Y) ≤ N X + N Y) →\n        (∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X) →\n        (∀ (U V X : Mat), U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n          V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN\\!\\left(\\sum_{i=1}^m (A_i^s\\mathbin{\\#_t}B_i^s)^r\\right)\n\\le\nN\\!\\left(\n  \\left[\n    S_A^{(1-t)srp/2} S_B^{tsrp} S_A^{(1-t)srp/2}\n  \\right]^{1/p}\n\\right),\n\\qquad S_A=\\sum_{i=1}^m A_i,\\quad S_B=\\sum_{i=1}^m B_i.\n$$",
+      "id": "norm-comparison",
+      "lean_fragment": "        N (∑ i, spectralPower (weightedMean (spectralPower (A i) s)\n          (spectralPower (B i) s) t) r) ≤\n        N (spectralPower\n          (spectralPower (∑ i, A i) ((1 - t) * s * r * p / 2) *\n            spectralPower (∑ i, B i) (t * s * r * p) *\n            spectralPower (∑ i, A i) ((1 - t) * s * r * p / 2)) (1 / p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64a1095580b21552e7bfe8d6957888a8383979c0",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3 asks whether the comparison holds for every unitarily invariant norm, every weight in the closed unit interval, and all positive exponents for which the product of the input exponent and the exponent on each mean is at least one.",
+      "credit": "Shaima’a Freewan and Mostafa Hayajneh proposed Conjecture 3 on printed page 195 of their 2024 paper. Trureturing supplied a counterexample to Conjecture 2 that also refutes Conjecture 3 by taking the input exponent to be two.",
+      "motivation": "Known inequalities compare geometric means of pairs of positive definite matrices with a product formed from the sums of the two input families. Freewan and Hayajneh asked whether that comparison extends to arbitrary positive powers of the inputs under a lower bound on the product of the two power parameters.",
+      "statement": "Let $n,m$ be positive integers. Let $P_n$ be the set of positive definite matrices in $M_n(\\mathbb C)$. For every two families $A_i,B_i\\in P_n$ indexed by $1\\le i\\le m$, every real $t\\in[0,1]$, every real $p>0$, $r>0$ and $s>0$ with $sr\\ge1$, and every unitarily invariant norm $N$ on $M_n(\\mathbb C)$, does the following inequality hold?\n\n$$\nN\\!\\left(\\sum_{i=1}^m (A_i^s\\mathbin{\\#_t}B_i^s)^r\\right)\n\\le\nN\\!\\left(\n  \\left[\n    S_A^{(1-t)srp/2} S_B^{tsrp} S_A^{(1-t)srp/2}\n  \\right]^{1/p}\n\\right),\n\\qquad S_A=\\sum_{i=1}^m A_i,\\quad S_B=\\sum_{i=1}^m B_i.\n$$",
+      "title": "Freewan–Hayajneh Conjecture 3 on powers of weighted geometric means"
+    },
+    "zh": {
+      "contribution": "猜想三要求统一比较逐项取幂所得加权几何均值的外层幂之和，与两族矩阵各自求和后形成的三因子乘积的幂。量词覆盖任意酉不变范数、闭单位区间内的权重和满足指数乘积下界的正实数指数。",
+      "credit": "Shaima’a Freewan 和 Mostafa Hayajneh 在二〇二四年论文的印刷第 195 页提出猜想三。Trureturing 对猜想二给出的反例在输入幂指数取二时同样否定猜想三。",
+      "motivation": "已知范数不等式把成对正定矩阵的几何均值与由两族矩阵各自求和后组成的乘积进行比较。Freewan 和 Hayajneh 进一步询问，当矩阵先取任意正实数次幂、且该指数与几何均值的外层指数之积至少为一时，这种比较是否仍然成立。",
+      "statement": "设 $n,m$ 为正整数，$P_n$ 为 $M_n(\\mathbb C)$ 中的正定矩阵集合。给定任意两族 $A_i,B_i\\in P_n$（$1\\le i\\le m$）、任意实数 $t\\in[0,1]$、任意满足 $sr\\ge1$ 的实数 $p>0$、$r>0$、$s>0$，以及 $M_n(\\mathbb C)$ 上任意酉不变范数 $N$，问下列不等式是否恒成立？\n\n$$\nN\\!\\left(\\sum_{i=1}^m (A_i^s\\mathbin{\\#_t}B_i^s)^r\\right)\n\\le\nN\\!\\left(\n  \\left[\n    S_A^{(1-t)srp/2} S_B^{tsrp} S_A^{(1-t)srp/2}\n  \\right]^{1/p}\n\\right),\n\\qquad S_A=\\sum_{i=1}^m A_i,\\quad S_B=\\sum_{i=1}^m B_i.\n$$",
+      "title": "Freewan–Hayajneh 猜想 3 关于加权几何均值的幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031710-F773-NormComparisonForPowersOfWeightedGeometricMeans",
+  "review_scope": {
+    "boundary_cases": "The weight endpoints, minimum matrix and family sizes, and equality in the product bound are included. All three exponents are strictly positive.",
+    "correspondence": {
+      "conclusion": "The norm of the sum of the powered pairwise weighted means is at most the norm of the full powered product of the family sums, with the first sum appearing on both sides of the second sum.",
+      "correspondence": "The source and frozen Lean target agree on the finite indexing, matrix domain, five norm properties, exponent placement, matrix factor order, and inequality direction.",
+      "definitions": "Printed page 193 supplies positive definiteness, the ambient complex matrix space, the norm notation, and the weighted geometric mean. Real powers use the spectral calculus.",
+      "hypotheses": "Both families are nonempty and consist of positive definite matrices of one positive common size. The weight lies in the closed unit interval and the positive exponents satisfy the stated product bound.",
+      "reviewer": "site-review-cZ5_MFF_Apj_uPh0LbALFVvyiACxMyCWhPuODz7tueM",
+      "scope": "The paper separately proposes the complete Conjecture 3, including the free input exponent. The later Trureturing counterexample to Conjecture 2 transfers by setting that exponent to two.",
+      "source_statement": "Section 1, printed page 195, states Conjecture 3 after the authors explicitly introduce it as a generalization of Conjecture 2."
+    },
+    "dependencies": "The frozen target imports Mathlib. Continuous functional calculus supplies spectral powers, and matrix positive definiteness and the unitary group supply the structural conditions.",
+    "domains": "The proposition ranges over positive natural sizes, complex square matrices, real exponents and weights, and real-valued norms on the full complex matrix space.",
+    "nonvacuity": "The identity matrix gives a positive definite input for every index and every positive matrix size. The Euclidean operator norm and positive exponents at the product bound yield valid instances.",
+    "preparer": "site-publication-64a1095580b21552e7bfe8d6957888a8383979c0",
+    "reviewer": "site-review-cZ5_MFF_Apj_uPh0LbALFVvyiACxMyCWhPuODz7tueM",
+    "source_sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828",
+    "target_digest": "b1d825c9d3e9a6afe3fee2aff091bc314f025188d0a471798ad7c22f9dd2d073"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shaima’a Freewan",
+      "Mostafa Hayajneh"
+    ],
+    "locator": "Section 1, Conjecture 3 on printed page 195. The weighted geometric mean and positive definite matrices are defined on printed page 193.",
+    "path": "README.md",
+    "prior_credit": "Shaima’a Freewan and Mostafa Hayajneh proposed Conjecture 3 in this paper as a generalization of Conjecture 2. A fixed TrureTuring counterexample to Conjecture 2 also refutes Conjecture 3 when the power applied to each input matrix is two.",
+    "revision": "64a1095580b21552e7bfe8d6957888a8383979c0",
+    "sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828"
+  },
+  "source_digest": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828",
+  "sources": {
+    "README.md": {
+      "sha256": "6bf68739b5a37f68020140655bfc3fe175e30fa8c0ff39758a0d71fcdde7e828"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →\n    let Mat := Matrix (Fin n) (Fin n) ℂ\n    let spectralPower (X : Mat) (q : ℝ) : Mat :=\n      cfc (fun x : ℝ => x ^ q) X\n    let weightedMean (X Y : Mat) (t : ℝ) : Mat :=\n      spectralPower X (1 / 2) *\n        spectralPower (spectralPower X (-1 / 2) * Y * spectralPower X (-1 / 2)) t *\n        spectralPower X (1 / 2)\n    ∀ (A B : Fin m → Mat),\n      (∀ i, (A i).PosDef) → (∀ i, (B i).PosDef) →\n      ∀ (t : ℝ), 0 ≤ t → t ≤ 1 →\n      ∀ (s : ℝ), 0 < s → ∀ (r : ℝ), 0 < r → ∀ (p : ℝ), 0 < p → 1 ≤ s * r →\n      ∀ (N : Mat → ℝ),\n        (∀ X, 0 ≤ N X) →\n        (∀ X, N X = 0 ↔ X = 0) →\n        (∀ X Y, N (X + Y) ≤ N X + N Y) →\n        (∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X) →\n        (∀ (U V X : Mat), U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n          V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X) →\n        N (∑ i, spectralPower (weightedMean (spectralPower (A i) s)\n          (spectralPower (B i) s) t) r) ≤\n        N (spectralPower\n          (spectralPower (∑ i, A i) ((1 - t) * s * r * p / 2) *\n            spectralPower (∑ i, B i) (t * s * r * p) *\n            spectralPower (∑ i, A i) ((1 - t) * s * r * p / 2)) (1 / p))\n",
+    "state": "preparing",
+    "target_digest": "b1d825c9d3e9a6afe3fee2aff091bc314f025188d0a471798ad7c22f9dd2d073"
+  },
+  "target_id": "proposition"
+}
